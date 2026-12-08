@@ -1,4 +1,4 @@
-const API_URL = 'https://p2bq5xotoa.execute-api.eu-west-2.amazonaws.com/count';
+const API_URL = '__API_URL__';
 
 async function updateCounter() {
     const counter = document.getElementById('counter');
