@@ -1,0 +1,7 @@
+#Exclude Terraform downloaded plugin folder
+.terraform/
+
+#Exclude any local state/plan files
+*.tfstate
+*.tfstate.*
+*.tfplan
