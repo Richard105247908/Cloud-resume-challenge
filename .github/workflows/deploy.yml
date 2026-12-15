@@ -6,8 +6,8 @@ on:
       - main
 
 permissions:
-  id-token: write   # Required to request a signed OIDC token from GitHub
-  contents: read    # Least-privilege read access to check out your repo
+  id-token: write
+  contents: read
 
 jobs:
   deploy:
@@ -17,6 +17,18 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Inspect OIDC claims
+        run: |
+          python3 -c '
+          import os, json, urllib.request, base64
+          req = urllib.request.Request(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=sts.amazonaws.com", headers={"Authorization": "bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+          token = json.loads(urllib.request.urlopen(req).read())["value"]
+          payload = token.split(".")[1] + "=="
+          claims = json.loads(base64.urlsafe_b64decode(payload))
+          print("aud:", claims.get("aud"))
+          print("sub:", claims.get("sub"))
+          '
 
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4
