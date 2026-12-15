@@ -24,10 +24,10 @@ data "aws_iam_policy_document" "github_oidc_trust" {
     }
 
     condition {
-      test     = "StringEquals"
-      variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:Richard105247908/Cloud-resume-challenge:ref:refs/heads/main"]
-    }
+   test     = "StringEquals"
+   variable = "token.actions.githubusercontent.com:sub"
+   values   = ["repo:Richard105247908@152200419/Cloud-resume-challenge@1442806276:ref:refs/heads/main"]
+ }
   }
 }
 
