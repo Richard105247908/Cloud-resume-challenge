@@ -72,6 +72,7 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     ]
   }
 
+  # CloudFront Cache Invalidation & Terraform Refresh
   statement {
     sid    = "CloudFrontAccess"
     effect = "Allow"
@@ -84,6 +85,7 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "cloudfront:GetOriginAccessControl",
       "cloudfront:UpdateOriginAccessControl",
       "cloudfront:GetCachePolicy",
+      "cloudfront:ListCachePolicies",
       "cloudfront:ListTagsForResource",
     ]
     resources = ["*"]
